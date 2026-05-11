@@ -9,6 +9,7 @@ Date: 05/10/26
 
 from pathlib import Path
 import csv
+import matplotlib.pyplot as plt
 from datetime import datetime
 
 path = Path('OHUR (1).csv')
@@ -34,3 +35,10 @@ for row in reader:
     else:
         dates.append(current_date)
         unemp_rates.append(rate)
+
+# Plot data
+plt.style.use('dark_background')
+figure, graph = plt.subplots(figsize=(12, 5))
+
+graph.plot(dates, unemp_rates, color='red', linewidth=1.2)
+graph.fill_between(dates, unemp_rates, alpha=0.25, color='red')
