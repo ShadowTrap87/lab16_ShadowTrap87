@@ -9,9 +9,28 @@ Date: 05/10/26
 
 from pathlib import Path
 import csv
+from datetime import datetime
 
 path = Path('OHUR (1).csv')
 lines = path.read_text(encoding='utf-8').splitlines()
 
 reader = csv.reader(lines)
 header_row = next(reader)
+
+# for index, col_title in enumerate(header_row):
+    # print(f'{index} {col_title}', end='  ')
+# print()
+
+# Parse dates and unemployment rates
+dates = []
+unemp_rates = []
+
+for row in reader:
+    try:
+        current_date = datetime.strptime(row[0], '%Y-%m-%d')
+        rate = float(row[1])
+    except ValueError as e:
+        print(f'Skipped row due to error: {e}')
+    else:
+        dates.append(current_date)
+        unemp_rates.append(rate)
