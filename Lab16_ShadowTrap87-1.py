@@ -43,3 +43,7 @@ graph.set_title('Ohio Unemployment (by Month): 1976 - 2022', fontsize=20)
 graph.set_xlabel('Date', fontsize=14)
 graph.set_ylabel('Unemployment Rate', fontsize=14)
 figure.autofmt_xdate()
+
+# Save plot
+plt.tight_layout()
+plt.savefig('ohio_unemployment.png')
